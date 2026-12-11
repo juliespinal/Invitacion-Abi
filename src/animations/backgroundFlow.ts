@@ -36,7 +36,7 @@ interface SectionColor {
 const SECTION_COLORS: SectionColor[] = [
   { selector: '[data-section="hero"]', color: "#fbe6d8" }, // durazno pálido, detrás de la foto
   { selector: '[data-section="presentation"]', color: "#ffffff" },
-  { selector: '[data-section="photobook"]', color: "#1a1030" }, // tapado por las fotos, ancla oscura del recorrido
+  { selector: '[data-section="photobook"]', color: "#ede0f7" }, // tapado por las fotos; lila suave para que no haya corte violeta al salir del álbum
   { selector: '[data-section="blessing"]', color: "#e8f0e0" }, // verde salvia
   { selector: '[data-section="party"]', color: "#fbe6d8" }, // durazno
   { selector: '[data-section="spotify"]', color: "#ede0f7" }, // lila

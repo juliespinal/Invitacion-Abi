@@ -32,7 +32,7 @@ export function renderHero(container: HTMLElement): void {
   section.innerHTML = `
     <div class="absolute inset-0">
       <img
-        src="${import.meta.env.BASE_URL}img/abi/hero.jpg"
+        src="${import.meta.env.BASE_URL}img/abi/abi_2.jpg"
         alt=""
         aria-hidden="true"
         class="h-full w-full object-cover object-[center_25%] scale-105 blur-[2px]"

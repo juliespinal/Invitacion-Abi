@@ -43,17 +43,17 @@ export const eventConfig: EventConfig = {
   blessing: {
     date: "Sábado 14 de marzo de 2026",
     time: "19:00 hs",
-    location: "Parroquia Nuestra Señora del Valle",
-    mapsUrl: "https://maps.google.com/?q=Catedral+de+Cordoba+Argentina",
+    location: "Ministerio Profético Jireh",
+    mapsUrl: "https://maps.app.goo.gl/4dRPPo6xvYhC6kjU9",
     mapsEmbedUrl:
-      "https://maps.google.com/maps?q=Catedral+de+Cordoba+Argentina&output=embed",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3142.058921771649!2d-57.5804495!3d-38.0457134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9584df1dc8fe3f71%3A0x72cd6a05f1eb7c25!2sIglesia%20Ministerio%20Prof%C3%A9tico%20Jireh!5e0!3m2!1ses!2sar!4v1796958753646!5m2!1ses!2sar",
   },
 
   party: {
     date: "Sábado 14 de marzo de 2026",
     time: "21:30 hs",
-    location: "Salón Jardín de las Estrellas",
-    mapsUrl: "https://maps.google.com/?q=Patio+Olmos+Shopping+Cordoba+Argentina",
+    location: "Salón a confirmar",
+    mapsUrl: "https://maps.google.com/?q=Salones+Fiestas+Mar+del+Plata",
     mapsEmbedUrl:
       "https://maps.google.com/maps?q=Patio+Olmos+Shopping+Cordoba+Argentina&output=embed",
   },

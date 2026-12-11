@@ -30,8 +30,8 @@ export function renderBlessing(container: HTMLElement): void {
         La bendición
       </h2>
       <p class="blessing-body mt-4 text-body" style="color: var(--color-muted-foreground);">
-        Quiero empezar este día agradeciendo, junto a mi familia y las personas que más quiero,
-        por todo lo vivido hasta hoy.
+        Sin Dios nada de lo que somos y tenemos sería posible. Por eso quiero invitarte a la bendición,
+        un momento especial para mi.
       </p>
 
       <div class="blessing-details mt-8 flex w-full flex-col gap-4 text-left"></div>

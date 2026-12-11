@@ -114,3 +114,12 @@
     font-family: var(--font-script);
   }
 }
+
+/* Indicador de scroll del álbum: flecha que rebota suave (solo transform). */
+@keyframes photobook-hint-sway {
+  0%, 100% { transform: translateX(-8px); opacity: 0.6; }
+  50% { transform: translateX(8px); opacity: 1; }
+}
+.photobook-hint-arrows {
+  animation: photobook-hint-sway 1.8s ease-in-out infinite;
+}

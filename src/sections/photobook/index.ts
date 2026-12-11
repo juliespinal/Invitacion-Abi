@@ -1,23 +1,14 @@
 /**
- * Sección: Book de fotos (Etapa 5a).
+ * Sección: Book de fotos — carrusel horizontal infinito.
  *
- * Secuencia cinematográfica a pantalla completa (CLAUDE.md §10, decisión
- * confirmada): cada foto ocupa el viewport, con crossfade + leve zoom atado
- * al scroll (scrub), y una línea de texto breve por foto. Placeholders en
- * /img/abi/book-0N.jpg — reemplazables sin tocar este archivo (solo
- * PHOTOBOOK_ITEMS abajo).
- *
- * Técnica: una sola sección "pineada" (ScrollTrigger pin) del alto de N
- * viewports, con capas de foto apiladas absolutas que hacen crossfade según
- * el progreso del scroll. Es el único pin de toda la web (regla de la skill:
- * máximo 1-2 secciones pineadas para no pelear con el scroll nativo mobile).
+ * Sin pin: la página sigue scrolleando en vertical con normalidad y las
+ * fotos se pasan con swipe/drag horizontal (touch-action: pan-y deja el
+ * scroll vertical al navegador). Loop infinito: cada slide se posiciona por
+ * su distancia circular a la posición actual `pos`, así que no hay "final".
+ * Placeholders en /img/abi/ — se cambian editando PHOTOBOOK_ITEMS.
  */
 
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { withMotionPreference } from "@/animations/reducedMotion";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface PhotobookItem {
   src: string;
@@ -25,116 +16,131 @@ interface PhotobookItem {
 }
 
 const PHOTOBOOK_ITEMS: PhotobookItem[] = [
-  { src: "book-01.jpg", caption: "Donde empezó todo" },
-  { src: "book-02.jpg", caption: "Los primeros pasos" },
-  { src: "book-03.jpg", caption: "Descubriendo el mundo" },
-  { src: "book-04.jpg", caption: "Creciendo" },
-  { src: "book-05.jpg", caption: "Hoy, sus quince" },
+  { src: "abi_1.jpg", caption: "" },
+  { src: "abi_2.jpg", caption: "" },
+  { src: "abi_3.jpg", caption: "" },
+  { src: "abi_4.jpg", caption: "" },
 ];
 
 export function renderPhotobook(container: HTMLElement): void {
   const section = document.createElement("section");
   section.dataset.section = "photobook";
-  section.className = "relative h-screen overflow-hidden";
+  section.className = "relative flex flex-col items-center overflow-hidden py-10";
 
   const base = import.meta.env.BASE_URL;
+  const n = PHOTOBOOK_ITEMS.length;
 
   section.innerHTML = `
-    <div class="photobook-track absolute inset-0">
+    <div class="photobook-hint pointer-events-none flex flex-col items-center gap-1 px-6 text-center" style="color: var(--color-primary);" aria-hidden="true">
+      <span class="text-body font-semibold tracking-wide">Deslizá hacia la izquierda o la derecha para pasar las imágenes</span>
+      <span class="photobook-hint-arrows flex items-center gap-3 text-h2">
+        <i class="ph ph-caret-double-left"></i><i class="ph ph-caret-double-right"></i>
+      </span>
+    </div>
+
+    <div class="photobook-stage relative mt-5 w-full select-none" style="height: 80svh; touch-action: pan-y;" role="group" aria-roledescription="carrusel" aria-label="Fotos de Abi">
       ${PHOTOBOOK_ITEMS.map(
         (item, index) => `
-        <figure
-          class="photobook-frame absolute inset-0"
-          style="opacity: ${index === 0 ? 1 : 0};"
-          data-index="${index}"
-        >
-          <img
-            src="${base}img/abi/${item.src}"
-            alt=""
-            aria-hidden="true"
-            class="h-full w-full object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#1A1030]/85 via-transparent to-[#1A1030]/30"></div>
-          <figcaption
-            class="absolute bottom-16 left-0 right-0 px-6 text-center text-h2"
-            style="color: #ffffff;"
-          >
-            ${item.caption}
-          </figcaption>
-        </figure>
-      `,
+        <figure class="photobook-slide absolute left-1/2 top-0 h-full overflow-hidden will-change-transform"
+          style="width: min(80vw, 440px); margin-left: calc(min(80vw, 440px) / -2); border-radius: 28px; box-shadow: var(--shadow-lg);"
+          data-index="${index}">
+          <img src="${base}img/abi/${item.src}" alt="" draggable="false" class="h-full w-full object-cover pointer-events-none" />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#1A1030]/50 via-transparent to-transparent"></div>
+          ${item.caption ? `<figcaption class="absolute bottom-6 left-0 right-0 px-6 text-center text-h2" style="color:#fff;">${item.caption}</figcaption>` : ""}
+        </figure>`,
       ).join("")}
     </div>
 
-    <div class="photobook-progress absolute bottom-6 left-0 right-0 flex justify-center gap-2">
+    <div class="photobook-progress mt-5 flex justify-center gap-2" aria-hidden="true">
       ${PHOTOBOOK_ITEMS.map(
-        (_, index) => `
-        <span
-          class="photobook-dot h-1.5 w-1.5 rounded-full transition-opacity duration-300"
-          data-dot="${index}"
-          style="background: var(--color-accent); opacity: ${index === 0 ? 1 : 0.35};"
-        ></span>
-      `,
+        (_, i) => `<span class="photobook-dot h-1.5 w-1.5 rounded-full" style="background: var(--color-primary); opacity: ${i === 0 ? 1 : 0.3}; transition: opacity .3s;"></span>`,
       ).join("")}
     </div>
   `;
 
   container.appendChild(section);
 
-  const frames = Array.from(section.querySelectorAll<HTMLElement>(".photobook-frame"));
+  const stage = section.querySelector<HTMLElement>(".photobook-stage")!;
+  const slides = Array.from(section.querySelectorAll<HTMLElement>(".photobook-slide"));
   const dots = Array.from(section.querySelectorAll<HTMLElement>(".photobook-dot"));
 
-  withMotionPreference(
-    () => {
-      // Una sección pineada de (N-1) tramos de scroll virtual: el progreso
-      // 0..1 se reparte en (N-1) tramos, cada uno hace crossfade entre la
-      // foto actual y la siguiente. Cada tramo mide 160% del viewport (no
-      // 100%) — con el 100% original, varios gestos de scroll seguidos
-      // podían "cruzar" el pin entero antes de que el usuario viera el
-      // crossfade (bug real encontrado); más longitud + wheelMultiplier
-      // reducido en Lenis (ver lenisSetup.ts) evita que se salte de largo.
-      const steps = frames.length - 1;
-      const viewportPercentPerStep = 160;
+  const state = { pos: 0 };
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top top",
-        end: () => `+=${steps * viewportPercentPerStep}%`,
-        pin: true,
-        scrub: 0.5,
-        onUpdate: (self) => {
-          const progress = self.progress * steps; // 0..steps (float)
-          const currentIndex = Math.min(Math.floor(progress), steps - 1);
-          const localProgress = progress - currentIndex;
+  function slideWidth(): number {
+    return slides[0].offsetWidth;
+  }
 
-          frames.forEach((frame, index) => {
-            let opacity = 0;
-            if (index === currentIndex) {
-              opacity = 1 - localProgress;
-            } else if (index === currentIndex + 1) {
-              opacity = localProgress;
-            } else if (index === frames.length - 1 && progress >= steps) {
-              opacity = 1;
-            }
-            frame.style.opacity = String(opacity);
-          });
+  function render(): void {
+    const step = slideWidth() * 1.04; // pequeño gap entre fotos
+    slides.forEach((slide, i) => {
+      // distancia circular normalizada a [-n/2, n/2)
+      let d = (((i - state.pos) % n) + n) % n;
+      if (d >= n / 2) d -= n;
+      const abs = Math.min(Math.abs(d), 1.5);
+      slide.style.transform = `translate3d(${d * step}px,0,0) scale(${1 - abs * 0.07})`;
+      slide.style.opacity = String(Math.max(0, 1 - Math.max(0, abs - 1) * 2));
+      slide.style.zIndex = String(Math.round(10 - Math.abs(d) * 2));
+    });
+    const active = ((Math.round(state.pos) % n) + n) % n;
+    dots.forEach((dot, i) => (dot.style.opacity = i === active ? "1" : "0.3"));
+  }
 
-          const nearestIndex = Math.round(progress);
-          dots.forEach((dot, index) => {
-            dot.style.opacity = index === nearestIndex ? "1" : "0.35";
-          });
-        },
-      });
-    },
-    () => {
-      // Reduced motion: sin pin ni scrub — se muestra solo la última foto
-      // (estado final legible), sin animación de por medio.
-      frames.forEach((frame, index) => {
-        frame.style.opacity = index === frames.length - 1 ? "1" : "0";
-      });
-      dots.forEach((dot, index) => {
-        dot.style.opacity = index === dots.length - 1 ? "1" : "0.35";
-      });
-    },
-  );
+  function goTo(target: number): void {
+    gsap.killTweensOf(state);
+    if (reduced) {
+      state.pos = target;
+      render();
+      return;
+    }
+    gsap.to(state, { pos: target, duration: 0.7, ease: "power3.out", onUpdate: render });
+  }
+
+  // --- drag horizontal (touch + mouse); el vertical queda al navegador ---
+  let dragging = false;
+  let startX = 0;
+  let startPos = 0;
+  let lastX = 0;
+  let lastT = 0;
+  let velocity = 0; // px/ms
+
+  stage.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    startX = lastX = e.clientX;
+    lastT = e.timeStamp;
+    startPos = state.pos;
+    velocity = 0;
+    gsap.killTweensOf(state);
+    stage.setPointerCapture?.(e.pointerId);
+  });
+
+  stage.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dt = Math.max(1, e.timeStamp - lastT);
+    velocity = (e.clientX - lastX) / dt;
+    lastX = e.clientX;
+    lastT = e.timeStamp;
+    state.pos = startPos - (e.clientX - startX) / (slideWidth() * 1.04);
+    render();
+  });
+
+  function endDrag(): void {
+    if (!dragging) return;
+    dragging = false;
+    // la inercia suma hasta ~1 foto extra según la velocidad del gesto
+    const projected = state.pos - Math.max(-1, Math.min(1, velocity * 0.6));
+    goTo(Math.round(projected));
+  }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  // teclado (accesibilidad / desktop)
+  stage.tabIndex = 0;
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") goTo(Math.round(state.pos) + 1);
+    if (e.key === "ArrowLeft") goTo(Math.round(state.pos) - 1);
+  });
+
+  window.addEventListener("resize", render);
+  render();
 }
