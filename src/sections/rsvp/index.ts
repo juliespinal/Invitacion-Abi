@@ -14,7 +14,6 @@
  */
 
 import { GUEST_VALIDATED_EVENT, type GuestValidatedDetail } from "@/sections/hero";
-import { getActiveCode } from "@/services/invitationSystem";
 import { submitRsvp, type RsvpPayload } from "@/services/sheetsApi";
 import { applySceneReveal } from "@/animations/sceneTransition";
 import { createTextField, type TextFieldHandle } from "@/components/textField";
@@ -151,6 +150,7 @@ export function renderRsvp(container: HTMLElement): void {
   const companionsFieldWrapper = section.querySelector<HTMLDivElement>(".rsvp-companions-field")!;
   companionsFieldWrapper.appendChild(companionsField.wrapper);
 
+  let goingAccompanied = false;
   const companionsChoiceGroup = createRadioGroup({
     name: "rsvp-companions-choice",
     legend: "¿Vas solo/a o acompañado/a?",
@@ -160,7 +160,7 @@ export function renderRsvp(container: HTMLElement): void {
     ],
     initialValue: "solo",
     onChange: (value) => {
-      const goingAccompanied = value === "accompanied";
+      goingAccompanied = value === "accompanied";
       toggleVisibility(companionsFieldWrapper, goingAccompanied);
       if (!goingAccompanied) (companionsField.input as HTMLInputElement).value = "";
     },
@@ -213,12 +213,15 @@ export function renderRsvp(container: HTMLElement): void {
       return;
     }
 
+    const accompanied = attending && goingAccompanied;
     const payload: RsvpPayload = {
-      code: getActiveCode() ?? "",
       fullName: (nameField.input as HTMLInputElement).value.trim(),
       attending,
-      canPayCard: attending && activeGuest.paysCard ? cardChoice : null,
-      companions: attending ? (companionsField.input as HTMLInputElement).value.trim() : "",
+      paysCard: activeGuest.paysCard,
+      amount: activeGuest.amount,
+      canPay: attending && activeGuest.paysCard ? (cardChoice === "Si" ? "Si" : "No") : null,
+      accompanied,
+      companions: accompanied ? (companionsField.input as HTMLInputElement).value.trim() : "",
       diet: attending ? dietSelect.value : "",
       dietDetails:
         attending && dietSelect.value === "Otro"

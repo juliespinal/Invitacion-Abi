@@ -8,13 +8,16 @@
  * que el navegador no dispare un preflight OPTIONS.
  */
 
-const APPS_SCRIPT_URL = ""; // se completa en la Etapa 7 con la URL del deployment
+// URL del deployment de Apps Script (termina en /exec). No es un secreto.
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkeXJ7d7yyZ4bHn5rmjRaeuXsx5Typ1JON59gJizxo4cKK8JOCywi9V0ymALN53pDYPQ/exec";
 
 export interface RsvpPayload {
-  code: string;
   fullName: string;
   attending: boolean;
-  canPayCard: "Si" | "Contactar" | null;
+  paysCard: boolean;
+  amount: number;
+  canPay: "Si" | "No" | null;
+  accompanied: boolean;
   companions: string;
   diet: string;
   dietDetails: string;
@@ -28,7 +31,7 @@ export interface RsvpResponse {
 
 export async function submitRsvp(payload: RsvpPayload): Promise<RsvpResponse> {
   if (!APPS_SCRIPT_URL) {
-    throw new Error("APPS_SCRIPT_URL no configurada todavía (Etapa 7).");
+    throw new Error("APPS_SCRIPT_URL no configurada todavía.");
   }
 
   const response = await fetch(APPS_SCRIPT_URL, {
