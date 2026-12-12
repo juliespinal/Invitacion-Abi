@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { setupSmoothScroll } from "@/animations/lenisSetup";
 import { setupBackgroundFlow } from "@/animations/backgroundFlow";
+import { startBackgroundMusic, mountMusicToggle } from "@/animations/backgroundMusic";
 import { setupFloatingShapes } from "@/animations/floatingShapes";
 
 import { renderHero, GUEST_VALIDATED_EVENT } from "@/sections/hero";
@@ -63,6 +64,9 @@ function unlockExperience(): void {
   // de ella, tiene que ser físicamente imposible volver a verla (ni scrolleando
   // hacia arriba, ni de ninguna otra forma). Se elimina del DOM, no se oculta.
   heroSection.remove();
+
+  startBackgroundMusic();
+  mountMusicToggle();
 
   experience.classList.remove("hidden");
   experience.removeAttribute("aria-hidden");

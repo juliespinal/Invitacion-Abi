@@ -14,6 +14,7 @@
  */
 
 import { validateAccessCode } from "@/services/invitationSystem";
+import { primeBackgroundMusic } from "@/animations/backgroundMusic";
 import { createButton, setButtonLoading } from "@/components/button";
 import type { Guest } from "@/config/guests.config";
 
@@ -133,6 +134,8 @@ export function renderHero(container: HTMLElement): void {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    // Gesto del usuario: desbloquea el audio para poder iniciarlo tras validar.
+    primeBackgroundMusic();
     clearError();
     setButtonLoading(submitButton, true, "Validando…");
 
