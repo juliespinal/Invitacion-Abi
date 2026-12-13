@@ -47,6 +47,7 @@ export function renderBlessing(container: HTMLElement): void {
     createDetailRow("date", "Fecha", blessing.date),
     createDetailRow("time", "Hora", blessing.time),
     createDetailRow("location", "Lugar", blessing.location),
+    createDetailRow("direction", "Dirección", blessing.direction),
   );
 
   const ctaWrapper = section.querySelector<HTMLDivElement>(".blessing-cta")!;

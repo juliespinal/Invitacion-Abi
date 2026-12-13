@@ -26,8 +26,8 @@ export function renderDresscode(container: HTMLElement): void {
         ${dressCode.label}
       </h2>
       <p class="dresscode-body mt-4 text-body" style="color: var(--color-muted-foreground);">
-        Para acompañar la noche, esta es la paleta que va a estar presente en la
-        decoración — es solo una guía, no hace falta que combine exacto.
+        Para acompañar la noche, podés elegir el color que mejor te vaya. <br>
+        <b>Eso si: Estos colores quedan reservados exclusivamente para mi:</b>
       </p>
 
       <div class="dresscode-swatches mt-8 flex w-full flex-wrap items-start justify-center gap-5"></div>

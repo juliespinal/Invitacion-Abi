@@ -4,7 +4,7 @@
 
 import { createGithubIcon } from "@/components/icon/brandIcons";
 
-const GITHUB_URL = "https://github.com/juliespinal";
+const GITHUB_URL = "https://juliespinal.github.io/contact-me/";
 
 export function renderFooter(container: HTMLElement): void {
   const section = document.createElement("footer");

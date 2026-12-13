@@ -8,6 +8,7 @@ export type IconName =
   | "date"
   | "time"
   | "location"
+  | "direction"
   | "directions"
   | "music"
   | "error"
@@ -27,6 +28,7 @@ const ICON_MAP: Record<IconName, string> = {
   time: "clock",
   location: "map-pin",
   directions: "map-trifold",
+  direction: "map-trifold",
   music: "speaker-high",
   error: "warning-circle",
   success: "check-circle",

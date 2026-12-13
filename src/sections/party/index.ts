@@ -44,6 +44,7 @@ export function renderParty(container: HTMLElement): void {
     createDetailRow("date", "Fecha", party.date),
     createDetailRow("time", "Hora", party.time),
     createDetailRow("location", "Lugar", party.location),
+    createDetailRow("direction", "Dirección", party.direction),
   );
 
   const ctaWrapper = section.querySelector<HTMLDivElement>(".party-cta")!;

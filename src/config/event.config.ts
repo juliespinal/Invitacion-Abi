@@ -9,6 +9,7 @@ export interface EventLocation {
   date: string;
   time: string;
   location: string;
+  direction: string;
   mapsUrl: string;
   mapsEmbedUrl: string;
 }
@@ -41,21 +42,23 @@ export const eventConfig: EventConfig = {
   // pueden fabricar a mano — un place_id inventado carga el iframe en
   // blanco). El formato por texto sí resuelve cualquier dirección real. ---
   blessing: {
-    date: "Sábado 14 de marzo de 2026",
+    date: "Sábado 20 de marzo de 2027",
     time: "19:00 hs",
-    location: "Ministerio Profético Jireh",
+    location: "Iglesia Ministerio Profético Jireh",
+    direction: "Calabria 5177, Mar del Plata",
     mapsUrl: "https://maps.app.goo.gl/4dRPPo6xvYhC6kjU9",
     mapsEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3142.058921771649!2d-57.5804495!3d-38.0457134!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9584df1dc8fe3f71%3A0x72cd6a05f1eb7c25!2sIglesia%20Ministerio%20Prof%C3%A9tico%20Jireh!5e0!3m2!1ses!2sar!4v1796958753646!5m2!1ses!2sar",
   },
 
   party: {
-    date: "Sábado 14 de marzo de 2026",
-    time: "21:30 hs",
-    location: "Salón a confirmar",
-    mapsUrl: "https://maps.google.com/?q=Salones+Fiestas+Mar+del+Plata",
+    date: "Sábado 20 de marzo de 2027",
+    time: "21:00 hs",
+    location: "Salón Terranova",
+    direction: "Av. Colón 4968, Mar del Plata",
+    mapsUrl: "https://maps.app.goo.gl/2GLvMLV3jGW4NH8t5",
     mapsEmbedUrl:
-      "https://maps.google.com/maps?q=Patio+Olmos+Shopping+Cordoba+Argentina&output=embed",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3144.3799299051775!2d-57.57402699999999!3d-37.9915977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9584d949b3625307%3A0xaec6c3b1ca491c98!2sEventos%20Terranova!5e0!3m2!1ses!2sar!4v1797046673867!5m2!1ses!2sar",
   },
 
   // Playlist pública real de Spotify usada solo como placeholder de prueba —
@@ -67,10 +70,10 @@ export const eventConfig: EventConfig = {
     label: "Elegant Sport",
     colors: [
       { name: "Violeta intenso", hex: "#5B3A9E" },
-      { name: "Verde salvia", hex: "#8FBC7A" },
+      //{ name: "Verde salvia", hex: "#8FBC7A" },
       { name: "Lila pastel", hex: "#C9A8E8" },
-      { name: "Durazno", hex: "#E8A87C" },
-      { name: "Chocolate", hex: "#5A3825" },
+      //{ name: "Durazno", hex: "#E8A87C" },
+      //{ name: "Chocolate", hex: "#5A3825" },
     ],
   },
 
