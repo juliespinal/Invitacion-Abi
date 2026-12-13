@@ -12,31 +12,23 @@ export interface Guest {
   paysCard: boolean;
   amount: number;
   message: string;
-  /** Reservado para uso futuro — no implementar todavía. */
   custom?: unknown;
 }
 
 export const guestCodes: Record<string, Guest> = {
-  // --- Datos de prueba (Etapa 3) — reemplazar por la lista real cuando esté lista. ---
-  ABC123: {
-    name: "Juan Pérez",
+
+  FAMILIA: {
+    name: "familia",
     paysCard: true,
-    amount: 15000,
+    amount: 35000,
     message:
-      "Juan, sos parte de los recuerdos más lindos de mi infancia. Que no falte tu abrazo ese día.",
+      "Son lo mejor que Dios me dió. Que no falte su abrazo y presencia ese día.",
   },
-  XYZ789: {
-    name: "María González",
-    paysCard: false,
-    amount: 0,
-    message: "María, gracias por acompañarme siempre. ¡Quiero celebrar con vos!",
-  },
-  FLOR456: {
-    name: "Florencia Ibáñez",
+  AMISTAD: {
+    name: "amigos",
     paysCard: true,
-    amount: 15000,
-    message:
-      "Flor, desde que tengo memoria estuviste ahí: en los cumpleaños, en los mates de la tarde, en cada charla larga que se hacía corta. Este capítulo de mi vida no estaría completo sin vos, así que espero de corazón que puedas acompañarme en un día que va a quedar guardado para siempre.",
+    amount: 70000,
+    message: "Están en mis mejores y peores momentos. No puedo imaginar este día sin ustedes acompañándome.",
   },
 };
 
