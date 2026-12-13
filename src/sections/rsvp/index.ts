@@ -313,7 +313,8 @@ function showFeedback(el: HTMLElement, type: "error" | "success", message: strin
 
 function showSuccessState(section: HTMLElement, guest: Guest, attending: boolean): void {
   const content = section.querySelector<HTMLElement>(".rsvp-content")!;
-  const firstNameOnly = guest.name.trim().split(/\s+/)[0] ?? guest.name;
+  const rawName = guest.name.trim().split(/\s+/)[0] ?? guest.name;
+  const firstNameOnly = rawName.charAt(0).toUpperCase() + rawName.slice(1);
 
   content.innerHTML = `
     <div class="rsvp-success flex flex-col items-center text-center">
