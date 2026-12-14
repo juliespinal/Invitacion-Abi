@@ -322,13 +322,13 @@ function showSuccessState(section: HTMLElement, guest: Guest, attending: boolean
         ${attending ? "¡Nos vemos pronto!" : "Gracias por avisar"}
       </p>
       <h2 class="mt-3 text-h1" style="color: var(--color-foreground);">
-        ${attending ? `Gracias, ${firstNameOnly}` : `Vamos a extrañarte, ${firstNameOnly}`}
+        ${attending ? `Gracias, ${firstNameOnly}` : `Vamos a extrañarlos, ${firstNameOnly}`}
       </h2>
       <p class="mt-4 max-w-sm text-body" style="color: var(--color-muted-foreground);">
         ${
           attending
-            ? "Tu confirmación quedó registrada. Contar con vos hace que este día sea todavía más especial — nos vemos muy pronto para celebrar juntos."
-            : "Lamento que no puedas acompañarme, pero de corazón agradezco que te hayas tomado el tiempo de avisarme. Vas a estar presente igual, a tu manera."
+            ? "Tu confirmación quedó registrada. Contar con ustedes hace que este día sea todavía más especial — nos vemos muy pronto para celebrar juntos."
+            : "Lamento que no puedan acompañarme, pero de corazón agradezco que se hayan tomado el tiempo de avisarme. Van a estar presente igual, a su manera."
         }
       </p>
     </div>

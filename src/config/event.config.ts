@@ -63,7 +63,7 @@ export const eventConfig: EventConfig = {
 
   // Playlist pública real de Spotify usada solo como placeholder de prueba —
   // reemplazar por el link de la playlist colaborativa real del evento.
-  spotifyPlaylistUrl: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",
+  spotifyPlaylistUrl: "https://open.spotify.com/playlist/5y8bKz3QNRXAHeybMWHNvz?si=a895dd36808e43d0&pt=3e7c1ccb79b999fc1fe291a0c663b229",
 
   // --- Datos de prueba (Etapa 5c) — reemplazar por los reales del evento. ---
   dressCode: {

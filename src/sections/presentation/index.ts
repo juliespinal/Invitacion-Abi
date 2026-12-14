@@ -18,7 +18,7 @@ import { applySceneReveal } from "@/animations/sceneTransition";
  */
 const PRESENTATION_COPY = {
   eyebrow: "¡Hola! Bienvenidos a la invitación de mis 15.",
-  lead: "Soñé con este día que por fin está llegadando y quiero compartirlo con vos, {{name}}.",
+  lead: "Soñé con este día que por fin está llegando y quiero compartirlo con ustedes, {{name}}.",
   // Mensaje propio de cada código (Familia / Amigos): se define en guests.config.ts.
   body: "{{message}}",
 };

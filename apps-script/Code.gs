@@ -11,6 +11,16 @@ var SHEET_NAME = "Confirmados"; // <-- poné acá el nombre exacto de tu hoja
 var FIRST_ROW = 3;
 var FIRST_COL = 2; // columna B
 
+// Destinatario del aviso por mail (se envía desde la cuenta dueña del script).
+var NOTIFY_EMAIL = "COMPLETAR@gmail.com";
+var NOTIFY_SUBJECT = "Nueva confirmación de asistencia - Quince de Abi";
+var NOTIFY_BODY =
+  "Hola Lucas.\n" +
+  "Se agregó un nuevo registro al Sheets de confirmados. Revisá este mismo para ver quién es.\n" +
+  "Si ves algún error mandame WhatsApp.\n\n" +
+  "¡Un saludo!\n" +
+  "Tu amigo, el hombre araña.";
+
 var MAX_NAME = 120;
 var MAX_COMPANIONS = 300;
 var MAX_DIET = 200;
@@ -35,7 +45,7 @@ function doPost(e) {
     } else {
       var paysCard = data.paysCard === true;
       var amount = paysCard ? Number(data.amount) || 0 : "";
-      var puede = paysCard ? (data.canPay === "Si" ? "Si" : "No") : "";
+      var puede = paysCard ? (data.canPay === "Si" ? "Si" : "Necesito conversarlo") : "";
 
       var accompanied = data.accompanied === true;
       var companions = accompanied ? clean_(data.companions, MAX_COMPANIONS) : "";
@@ -60,6 +70,13 @@ function doPost(e) {
     var sheet = getSheet_();
     var targetRow = nextRow_(sheet);
     sheet.getRange(targetRow, FIRST_COL, 1, row.length).setValues([row]);
+
+    // El aviso nunca debe hacer fallar el registro ya guardado.
+    try {
+      MailApp.sendEmail(NOTIFY_EMAIL, NOTIFY_SUBJECT, NOTIFY_BODY);
+    } catch (mailErr) {
+      console.error(mailErr);
+    }
 
     return json_(true, "Confirmación registrada");
   } catch (err) {
