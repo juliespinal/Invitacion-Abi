@@ -120,10 +120,15 @@ export function renderRsvp(container: HTMLElement): void {
     const messageEl = document.createElement("p");
     messageEl.className = "text-body";
     messageEl.style.color = "var(--color-muted-foreground)";
-    messageEl.textContent =
-      "Realmente queremos que estés presente en este día tan especial. Si está dentro de tus posibilidades ayudarnos con el valor de tu tarjeta, el mismo es de $" +
-      guest.amount.toLocaleString("es-AR") +
-      " por persona.";
+    const priceEl = document.createElement("strong");
+    priceEl.style.fontWeight = "700";
+    priceEl.style.color = "var(--color-primary)";
+    priceEl.textContent = "$" + guest.amount.toLocaleString("es-AR");
+    messageEl.append(
+      "Realmente queremos que estés presente en este día tan especial. Si está dentro de tus posibilidades ayudarnos con el valor de tu tarjeta, el mismo es de ",
+      priceEl,
+      " por persona.",
+    );
 
     const cardGroup = createRadioGroup({
       name: "rsvp-card",

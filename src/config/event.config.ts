@@ -69,7 +69,7 @@ export const eventConfig: EventConfig = {
   dressCode: {
     label: "Elegant Sport",
     colors: [
-      { name: "Violeta intenso", hex: "#5B3A9E" },
+      { name: "Violeta intenso", hex: "#7c25e7" },
       //{ name: "Verde salvia", hex: "#8FBC7A" },
       { name: "Lila pastel", hex: "#C9A8E8" },
       //{ name: "Durazno", hex: "#E8A87C" },
