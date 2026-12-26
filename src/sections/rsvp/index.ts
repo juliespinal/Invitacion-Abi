@@ -130,6 +130,15 @@ export function renderRsvp(container: HTMLElement): void {
       " por persona.",
     );
 
+    const deadlineEl = document.createElement("p");
+    deadlineEl.className = "text-body";
+    deadlineEl.style.color = "var(--color-muted-foreground)";
+    const deadlineStrong = document.createElement("strong");
+    deadlineStrong.style.fontWeight = "700";
+    deadlineStrong.style.color = "var(--color-primary)";
+    deadlineStrong.textContent = "10 de febrero de 2027";
+    deadlineEl.append("La fecha límite para confirmar tu asistencia es el ", deadlineStrong, ".");
+
     const cardGroup = createRadioGroup({
       name: "rsvp-card",
       legend: "",
@@ -143,7 +152,7 @@ export function renderRsvp(container: HTMLElement): void {
     });
     cardGroup.querySelector("legend")?.remove();
 
-    cardBlock.replaceChildren(messageEl, cardGroup);
+    cardBlock.replaceChildren(messageEl, deadlineEl, cardGroup);
   }) as EventListener);
 
   // --- Acompañantes ---
